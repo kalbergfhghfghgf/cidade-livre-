@@ -21,18 +21,24 @@ jobs:
           cache-read-only: false
       - name: Juntar as partes, extrair e compilar
         run: |
-          # O jogo vem dividido em 3 partes (parte1.zip, parte2.zip, parte3.zip)
-          # porque o GitHub pelo celular só aceita subir arquivo até 25 MB.
-          # Aqui a build junta as três de volta num ZIP só e compila normal.
-          if [ -f parte1.zip ] && [ -f parte2.zip ] && [ -f parte3.zip ]; then
-            echo "Juntando parte1.zip + parte2.zip + parte3.zip..."
-            cat parte1.zip parte2.zip parte3.zip > cidade-livre-completo.zip
+          # O jogo vem dividido em 3 partes porque o GitHub pelo celular
+          # só aceita subir arquivo até 25 MB. Aceita também nomes com
+          # " (1)" no meio, que o celular coloca ao baixar de novo:
+          # parte1.zip ou "parte1 (1).zip", e assim por diante.
+          P1=$(ls parte1*.zip 2>/dev/null | head -n 1)
+          P2=$(ls parte2*.zip 2>/dev/null | head -n 1)
+          P3=$(ls parte3*.zip 2>/dev/null | head -n 1)
+          echo "Partes encontradas: [$P1] [$P2] [$P3]"
+          if [ -n "$P1" ] && [ -n "$P2" ] && [ -n "$P3" ]; then
+            echo "Juntando as 3 partes..."
+            cat "$P1" "$P2" "$P3" > cidade-livre-completo.zip
             ZIP="cidade-livre-completo.zip"
           else
-            ZIP="$(ls *.zip | head -n 1)"
+            echo "::error::Faltou alguma parte. Suba parte1.zip, parte2.zip e parte3.zip na raiz do repositório."
+            ls -lh *.zip || true
+            exit 1
           fi
           echo "Projeto: $ZIP"
-          test -n "$ZIP"
           unzip -q -o "$ZIP" -d projeto
           DIR=$(dirname "$(find projeto -name settings.gradle | head -n 1)")
           echo "Pasta do projeto: $DIR"
