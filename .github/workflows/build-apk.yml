@@ -1,0 +1,26 @@
+name: Build APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.14.3'
+      - name: Extrair e compilar
+        run: |
+          unzip -q -o "$(ls *.zip | head -n 1)" -d projeto
+          DIR=$(dirname "$(find projeto -name settings.gradle | head -n 1)")
+          gradle -p "$DIR" :app:assembleRelease --no-daemon
+          cp "$DIR/app/build/outputs/apk/release/app-release.apk" cidade-livre.apk
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" cidade-livre.apk --title "Cidade Livre ${{ github.run_number }}" --notes "APK para Android"
