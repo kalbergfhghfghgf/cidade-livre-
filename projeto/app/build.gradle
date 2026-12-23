@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'br.ipua.cidadelivre'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'br.ipua.cidadelivre'
+        minSdk 26
+        targetSdk 35
+        versionCode 48
+        versionName '8.7'
+    }
+    signingConfigs {
+        // Assinatura FIXA (v8.2): toda build sai com a mesma chave, entao
+        // atualizar por cima nao pede desinstalar nem apaga o save.
+        fixa { storeFile file('jogo.keystore'); storePassword 'android'; keyAlias 'jogo'; keyPassword 'android' }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.fixa }
+    }
+}

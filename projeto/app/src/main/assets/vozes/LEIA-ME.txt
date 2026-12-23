@@ -1,0 +1,60 @@
+VOZES GRAVADAS — Cidade Livre / Os Irmãos (v8.0)
+====================================================
+
+Pastinha: app/src/main/assets/vozes/ (uma subpastinha por personagem).
+183 falas fixas gravadas + 39 trechos da multa da polícia
+= 222 áudios, 8.9 MB no total, volume normalizado.
+A multa é montada com trechos gravados (prefixo + número por extenso + sufixo),
+então nem ela usa a voz robótica do celular. A voz do celular só entra se
+faltar o arquivo de uma fala (fallback para nunca ficar mudo).
+
+Voz de cada personagem:
+  Mário: masculina relaxada
+  André: masculina grave e rouca
+  Kalber: masculina ressonante
+  Hilda: feminina acolhedora
+  Kayra: feminina jovem e brilhante
+  Jairo: masculina grave e calorosa
+  Pastor Daniel: masculina calma e gentil
+  Dona Cida: feminina grave e acolhedora
+  Seu Zé: masculina média-grave
+  Tonho: masculina amigável
+  Lúcia: feminina animada
+  Roberto: masculina ressonante firme
+  Fernanda: feminina brilhante
+  Piloto Caio: masculina relaxada jovem
+  Policial Ramos: masculina firme
+  Policial Carla: feminina firme
+  Bia: feminina jovem curiosa
+  Socorrista Ana: feminina atenciosa
+  Moradora da Cidade Nova: feminina animada
+  Morador da Cidade Nova: masculina amigável
+  Curioso do Santa Cruz: masculina relaxada jovem
+  Curiosa do Santa Cruz: feminina brilhante
+  Seu Antenor: masculina média-grave
+  Dona Lourdes: feminina grave e acolhedora
+  Policial da Cidade Nova: masculina ressonante firme
+  Morador armado: masculina firme
+  Moradora armada: feminina firme
+  Socorrista Paulo: masculina calma e gentil
+  Ferido 1: masculina amigável
+  Ferido 2: feminina atenciosa
+  Ferido 3: masculina média-grave
+  Dona Marta: feminina grave e acolhedora
+  Seu Carlos: masculina grave e calorosa
+  Júlia: feminina brilhante
+  Rafael: masculina amigável
+  Dona Rosa: feminina atenciosa
+  Bruno: masculina firme
+  Camila: feminina animada
+  Diego: masculina média-grave
+  Comandante Zorg: masculina grave alienígena
+  Zorg: masculina grave alienígena
+  Luna: feminina jovem e brilhante
+  Kiko: voz jovem brilhante
+  Nave: feminina grave de computador de bordo
+
+Boquinha, expressão e gestos acompanham a duração real de cada áudio.
+As vozes carregam na tela de carregando, junto com o mapa e os modelos.
+
+

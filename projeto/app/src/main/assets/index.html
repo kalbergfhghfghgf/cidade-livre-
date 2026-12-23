@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Os Irmãos — Sonho dos Irmãos</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="g">
+  <canvas id="c"></canvas>
+  <div id="loading">
+    <div class="load-simple">
+      <div class="load-title">OS <span>IRMÃOS</span></div>
+      <div class="load-row-simple"><span>Carregando...</span><b id="loadPct">0%</b></div>
+      <div class="load-creator">Criado por KMA Ilimitada</div>
+    </div>
+  </div>
+
+  <div id="menu">
+    <div class="title-box">
+      <div class="title">OS IRMÃOS</div>
+      <div class="subtitle">Sonho dos Irmãos · Santa Cruz · 15 missões + o meteoro</div>
+    </div>
+    <div class="panel">
+      <div class="panel-label">Escolha quem você vai controlar — cada um está num lugar do bairro</div>
+      <div class="cards"></div>
+      <button id="play">▶ Continuar</button>
+      <div class="menu-row">
+        <button id="newGame" class="small-btn">🎬 Novo jogo</button>
+        <button id="soundBtn" class="small-btn">🔊 Som: ligado</button>
+      </div>
+      <div class="menu-row">
+        <button id="qualityMenu" class="small-btn">Gráfico: Ultra</button>
+        <button id="resetSave" class="small-btn">Recomeçar do zero</button>
+      </div>
+      <div class="hint">Troque de personagem a qualquer hora: a câmera voa até onde o outro está, igual GTA.</div>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div class="topleft">
+      <div class="pill"><span id="dot"></span><span id="nm"></span><span class="sep">|</span><span id="money">R$ 300</span><span class="sep">|</span><span id="co">🪙 0</span></div>
+      <div class="pill" id="spd">0 km/h</div>
+      <div id="missionBox">
+        <div id="missionTitle">Missão 1/15</div>
+        <div id="missionText"></div>
+        <div id="missionDist"></div>
+      </div>
+    </div>
+
+    <canvas id="mm" width="112" height="112"></canvas>
+    <div id="placeLabel"></div>
+    <div id="objectiveArrow" aria-hidden="true">⬆</div>
+    <button id="pauseBtn" aria-label="Pausar">⏸</button>
+    <div id="toast"></div>
+    <div id="switchSplash"><div id="switchName"></div><div id="switchPlace"></div></div>
+
+    <div id="bubble"><div id="bubbleName"></div><div id="bubbleText"></div><div id="bubbleNext">toque para continuar ▸</div><button id="bubbleSkip" type="button">Pular cena ⏭</button></div>
+
+    <div id="charBar">
+      <button class="charBtn" data-i="0"><b>M</b><span>Mário</span></button>
+      <button class="charBtn" data-i="1"><b>K</b><span>Kalber</span></button>
+      <button class="charBtn" data-i="2"><b>A</b><span>André</span></button>
+      <button id="camBtn" title="Distância da câmera">🎥 Médio</button>
+      <button id="touchCamBtn" title="Mexer a câmera com o dedo">🎥 Auto: ligado</button>
+      <button id="qualityBtn" title="Qualidade gráfica">ULTRA</button>
+    </div>
+
+    <div id="foot">
+      <div id="js"><div id="jk"></div></div>
+      <button id="act" class="btn-pill btn-yellow">Falar</button>
+      <button id="en" class="btn-pill">🚗 Entrar</button>
+      <button id="aimBtn">🎯 Mirar</button>
+      <button id="shoot" class="btn-pill btn-red">Atirar</button>
+      <button id="weaponBtn" class="btn-pill">🔫 Pegar arma</button>
+      <button id="runBtn" class="btn-pill">🏃 Correr</button>
+    </div>
+
+    <div id="drv">
+      <button id="bl" class="round" aria-label="Virar à esquerda">◀</button>
+      <button id="br" class="round" aria-label="Virar à direita">▶</button>
+      <button id="gas" class="round green" aria-label="Acelerar">▲</button>
+      <button id="brk" class="round red" aria-label="Frear e ré">▼</button>
+      <button id="ex" class="btn-pill">Sair</button>
+      <button id="radioBtn" class="btn-pill">📻 Rádio</button>
+    </div>
+  </div>
+
+  <div id="pauseMenu" role="dialog" aria-label="Pausa">
+    <div class="pause-card">
+      <div class="pause-title">⏸ Pausa</div>
+      <button id="resumeBtn" class="pause-btn main">▶ Continuar</button>
+      <button id="pauseSoundBtn" class="pause-btn">🔊 Som: ligado</button>
+      <button id="pauseMenuBtn" class="pause-btn">🏠 Voltar ao menu</button>
+    </div>
+  </div>
+  <div id="errorBox" role="alertdialog" aria-label="Erro">
+    <div class="pause-card">
+      <div class="pause-title">⚠️ Ops!</div>
+      <p id="errorText">Algo deu errado.</p>
+      <button id="errorRetry" class="pause-btn main">🔄 Tentar de novo</button>
+      <button id="errorClear" class="pause-btn">🗑️ Limpar save e recomeçar</button>
+    </div>
+  </div>
+  <div id="fade"></div>
+  <div id="crosshair">＋</div>
+  <div id="shop">
+    <div class="shop-card">
+      <div id="shopTitle">Loja</div>
+      <div id="shopMoney"></div>
+      <div id="shopItems"></div>
+      <button id="shopClose">Fechar</button>
+    </div>
+  </div>
+</div>
+<script src="js/nucleo/carregamento/three.min.js"></script>
+<script src="js/nucleo/carregamento/GLTFLoader.js"></script>
+<script src="js/nucleo/carregamento/SkeletonUtils.js"></script>
+<script src="js/nucleo/carregamento/modelos3d.js"></script>
+<script src="js/cidade/cidade-nova/modelos-cidade-nova.js"></script>
+<script src="js/cidade/cidade-nova/predios-cidade-nova.js"></script>
+<script src="js/texturas/ceu-e-natureza/efeitos.js"></script>
+<script src="js/personagens/alienigenas/alienigenas.js"></script>
+<script src="js/missoes/meteoro-e-alienigenas/falas-meteoro.js"></script>
+<script src="js/missoes/meteoro-e-alienigenas/cutscene-meteoro.js"></script>
+<script src="js/missoes/meteoro-e-alienigenas/missao-defender-cidade.js"></script>
+<script src="js/cidade/cidade-nova/pontos-meteoro.js"></script>
+<script src="js/nucleo/carregamento/00-inicio.js"></script>
+<script src="js/personagens/irmaos/irmaos-dados.js"></script>
+<script src="js/nucleo/qualidade-ultra/renderizador-e-qualidade.js"></script>
+<script src="js/ceu-e-universo/ceu-e-sol/ceu-sol-lua-e-estrelas.js"></script>
+<script src="js/texturas/ruas-e-chao/texturas-e-materiais.js"></script>
+<script src="js/casas-e-lugares/casas-das-familias/pecas-dos-modelos.js"></script>
+<script src="js/movimentacao-pessoas/andar-e-correr/pessoa-detalhada.js"></script>
+<script src="js/cidade/santa-cruz/ruas-e-praca.js"></script>
+<script src="js/casas-e-lugares/casas-das-familias/construir-casas-e-predios.js"></script>
+<script src="js/casas-e-lugares/lojas/lojas-igreja-e-rua.js"></script>
+<script src="js/cidade/fazenda-e-ponte/fazenda.js"></script>
+<script src="js/cidade/praia-e-mar/mar-e-praia.js"></script>
+<script src="js/cidade/aeroporto/aeroporto-e-morros.js"></script>
+<script src="js/casas-e-lugares/casa-dos-irmaos/casa-banco-imoveis-e-pista.js"></script>
+<script src="js/ceu-e-universo/lua/lua-foguete-e-ets.js"></script>
+<script src="js/animais/vacas-e-passaros/passaros-e-nuvens.js"></script>
+<script src="js/movimentacao-veiculos/dirigir-carro/veiculos-e-moedas.js"></script>
+<script src="js/personagens/npcs-da-cidade/jogadores-e-npcs.js"></script>
+<script src="js/animais/vacas-e-passaros/animais.js"></script>
+<script src="js/nucleo/save/estado-e-missoes.js"></script>
+<script src="js/camera-botoes-e-tela/camera/interface-menu-e-camera.js"></script>
+<script src="js/falas-e-cutscenes/vozes-gravadas/vozes-gravadas.js"></script>
+<script src="js/falas-e-cutscenes/boquinha-e-expressao/expressoes-e-gestos.js"></script>
+<script src="js/falas-e-cutscenes/conversas/baloes-de-fala.js"></script>
+<script src="js/missoes/missoes-da-cidade/missoes.js"></script>
+<script src="js/personagens/irmaos/lojas-e-troca-de-personagem.js"></script>
+<script src="js/camera-botoes-e-tela/botoes/controles-acoes-e-tiro.js"></script>
+<script src="js/camera-botoes-e-tela/minimapa/minimapa.js"></script>
+<script src="js/cidade/cidade-nova/cidade-nova-e-pedestres.js"></script>
+<script src="js/nucleo/carregamento/loop-do-jogo.js"></script>
+<script src="js/cidade/santa-cruz/cenario-extra.js"></script>
+<script src="js/camera-botoes-e-tela/pausa-e-menu/carregando-e-pausa.js"></script>
+<script src="js/falas-e-cutscenes/camera-da-conversa/voz-musica-e-cutscene.js"></script>
+<script src="js/ceu-e-universo/planetas/universo-e-nave.js"></script>
+<script src="js/nucleo/qualidade-ultra/otimizacao-v79.js"></script>
+<script src="js/missoes/meteoro-e-alienigenas/invasao-meteoro.js"></script>
+<script src="js/cidade/santa-cruz/vida-no-bairro-v81.js"></script>
+<script src="js/personagens/alienigenas/ets-elaborados-v84.js"></script>
+<script src="js/casas-e-lugares/prefeitura/prefeitura-e-prefeito.js"></script>
+<script src="js/missoes/prefeitura-e-invasao/invasao-da-prefeitura.js"></script>
+<script src="js/ceu-e-universo/colonia-alienigena/colonia-da-lua.js"></script>
+<script src="js/casas-e-lugares/delegacia/delegacia-e-viaturas.js"></script>
+<script src="js/personagens/policia/policiais-modelo-oficial.js"></script>
+<script src="js/missoes/policia-e-defesa/operacao-policial.js"></script>
+<script src="js/camera-botoes-e-tela/mira/mira-facil.js"></script>
+</body>
+</html>

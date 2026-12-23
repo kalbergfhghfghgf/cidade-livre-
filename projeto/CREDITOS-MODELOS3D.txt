@@ -1,0 +1,87 @@
+MODELOS 3D — Cidade Livre / Os Irmãos (v8.4)
+============================================
+
+Pastinhas (sempre dividindo, como o Kma pediu):
+  app/src/main/assets/modelos3d/automoveis-e-naves/ -> nave e futuros carros
+  app/src/main/assets/modelos3d/cidade-nova/        -> prédios da Cidade Nova
+  app/src/main/assets/modelos3d/pessoas/            -> pessoas e alienígenas
+  app/src/main/assets/modelos3d/universo/planetas/  -> sistema TRAPPIST-1
+  app/src/main/assets/modelos3d/universo/galaxias/  -> Grupo Local
+  app/src/main/assets/modelos3d/universo/foguete/   -> foguete pra Lua
+
+Todos os modelos abaixo entraram COMO VIERAM, sem redução de textura
+nem de polígono (pedido do Kma: qualidade máxima, o celular dele
+aguenta). O jogo carrega e renderiza tudo na tela de carregando antes
+de liberar o menu.
+
+1) NAVE (automoveis-e-naves/nave.glb) — baixada e enviada pelo Kma
+   (Free3D, "UFO_Empty_2.glb", 11,7 MB). Conferir os termos da página
+   do modelo antes de uso comercial.
+
+2) PRÉDIOS DA CIDADE NOVA (cidade-nova/predios.glb) — conjunto de
+   prédios enviado pelo Kma como ccity_building_set_1_10_h440.glb
+   (13,7 MB). É a cidade onde o alienígena cai: prédios, semáforos e
+   quadra do conjunto substituíram os prédios antigos de código.
+   Arquivo fornecido pelo Kma; conferir a licença da página de origem
+   antes de uso comercial.
+
+3) ALIENÍGENA (pessoas/alienigena.glb) — "Visitor anim", de blam
+   (Sketchfab), enviado pelo Kma (3,6 MB). Licença CC-BY-4.0:
+   https://creativecommons.org/licenses/by/4.0/
+   Fonte: https://sketchfab.com/3d-models/visitor-anim-750439c920114f0e90db58db9b3016df
+
+4) PERSONAGENS SIDEKICK (pessoas/sidekick-personagens.glb) — pacote
+   SIDEKICK Starter da Synty Store (versão Unity), arquivo fornecido
+   pelo Kma: SIDEKICK_Starter_Unity_2021_3_v1_0_4.unitypackage.
+   As peças modulares FBX (cabeça, boca, olhos, sobrancelhas, nariz,
+   orelhas, dentes, língua, cabelos, barbas, roupa civil, armadura e
+   acessórios) foram convertidas para GLB com o esqueleto completo
+   (dedos inclusive) e os morphs de corpo/rosto do pacote
+   (gordinho/magrinho, masculino/feminino, mandíbula, piscada, sobrancelha e sorriso).
+   Texturas/paleta na resolução original do pacote, sem redução.
+   O pacote não traz animações nem vozes: andar/correr/falar/atirar
+   foram gerados no esqueleto SIDEKICK; na v7.8 os morphs de rosto
+   viraram expressões por fala (pavor, medo, alegria, carinho,
+   tristeza, raiva, conversa) com gestos de braço sincronizados, e
+   as vozes são gravadas por personagem em
+   app/src/main/assets/vozes/ (v8.0, ver vozes/LEIA-ME.txt). Prefabs, shaders e scripts C#
+   da Unity não entram no jogo. A base animada Quaternius saiu na
+   v7.7. Conferir os termos da Synty Store antes de uso comercial:
+   https://syntystore.com
+
+5) HUMANO (pessoas/humano.glb) — enviado pelo Kma como
+   human_glb_11_49xc.glb (41,8 MB, 1,4 milhão de triângulos). É um
+   modelo anatômico sem roupa e sem esqueleto, então não serve como
+   personagem andando: entrou como estátua/monumento de roupa na
+   Cidade Nova, no arquivo original. Conferir a licença da página de
+   origem antes de uso comercial.
+
+6) UNIVERSO (v8.2, modelos enviados pelo Kma, como vieram):
+   - TRAPPIST-1 (universo/planetas/trappist-1.glb, 53,7 MB) — sistema
+     com estrela e 7 planetas texturizados e animação orbital, de
+     ADITYA 3D (Sketchfab), licença CC-BY-4.0:
+     https://creativecommons.org/licenses/by/4.0/
+   - Nebulosa Theia Prime: REMOVIDA na v8.4 a pedido do Kma
+     (demorava para renderizar); nao esta mais no pacote.
+   - Grupo Local (universo/galaxias/grupo-local.glb, 5,5 MB) — Via
+     Láctea, Andrômeda e outras galáxias em pontos, de ADITYA 3D
+     (Sketchfab), CC-BY-4.0. Os rótulos de texto 3D em inglês do
+     modelo ficam escondidos; o nome aparece no nosso rótulo.
+   - Foguete (universo/foguete/foguete.glb) — enviado pelo Kma em
+     95-rocket.rar com Rocket.blend (Blender); convertido para GLB
+     mantendo geometria e texturas originais empacotadas. Conferir a
+     licença da página de origem antes de uso comercial.
+
+7) Importador: GLTFLoader/SkeletonUtils do Three.js r128 (licença MIT),
+   embutidos no jogo — funciona sem internet.
+
+   fabrica com naves avancadas provisorias, prefeitura do prefeito
+   Pastinhas prontas para os modelos futuros do Kma:
+
+9) POLICIAL TATICO OFICIAL (pessoas/policia/policia.glb, 1,4 MB) —
+   arquivo scpcb__legacy_mobile_task_force_0_8wxy.glb fornecido pelo
+   Kma, como veio, sem reducao. Esqueleto de 58 ossos e animacoes
+   originais Idle, Calm Idle, Walk, Calm Walk, Fire, Fire Idle e
+   Fire Walk. Sem clipe de corrida no arquivo: correr usa o Walk
+   original em ritmo mais rapido, no mesmo esqueleto. Conferir a
+   licenca da pagina de origem antes de uso comercial.

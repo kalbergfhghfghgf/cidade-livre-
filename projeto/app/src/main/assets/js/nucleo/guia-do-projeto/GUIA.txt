@@ -1,0 +1,129 @@
+CIDADE LIVRE / OS IRMÃOS — GUIA DO PROJETO (v8.7)
+Criado por KMA Ilimitada
+
+Este é o arquivo de comando do projeto. Antes de mexer, ache a área
+certa aqui, abra só a pastinha dela e não altere o que já está bom.
+A ordem dos <script> em app/src/main/assets/index.html é a ordem em
+que o jogo monta: não troque a ordem nem apague arquivo sem conferir.
+Toda versão nova: montar o jogo inteiro, rodar teste de regressão
+visual em vários lugares, corrigir, e só depois dividir em partes.
+
+ONDE FICA CADA ÁREA (app/src/main/assets/js/)
+================================================
+movimentacao-pessoas/
+  andar-e-correr/       corpo, pose, andar/correr e ritmo das pernas
+  pular-e-cair/         reservado para pulo/queda
+  nadar/                reservado para natação (hoje no loop)
+  gestos-e-expressoes/  reservado; gestos atuais em falas-e-cutscenes
+movimentacao-veiculos/
+  entrar-e-sair/        reservado; hoje em camera-botoes-e-tela/botoes
+  dirigir-carro/        carros, moto, moedas e modelos de veículos;
+                       vagas organizadas junto ao meio-fio (v8.6) e
+                       desviarDeVeiculos() p/ NPC não atravessar carro
+  pilotar-moto/         reservado para ajustes só da moto
+  voar-aviao-e-nave/    reservado; voo atual em ceu-e-universo/planetas
+personagens/
+  policia/              policiais táticos do modelo oficial do Kma
+  irmaos/               Mário, Kalber, André, lojas e troca de irmão
+  familia/              reservado (Hilda, Jairo e Kayra nos NPCs)
+  npcs-da-cidade/       NPCs do Santa Cruz
+  npcs-da-cidade-nova/  reservado (pedestres em cidade/cidade-nova)
+  criancas/             reservado (crianças em cidade/santa-cruz)
+  alienigenas/          ETs, nave, acessórios e registro CL_V84
+cidade/
+  santa-cruz/           ruas, praça, vida no bairro, cemitério e famílias
+  cidade-nova/          prédios, pedestres e pontos do meteoro
+  fazenda-e-ponte/      fazenda e passagem para a Cidade Nova
+  praia-e-mar/          mar, praia e píer
+  aeroporto/            aeroporto, morros e pista
+casas-e-lugares/
+  casa-dos-irmaos/      casa entrável, banco, imóveis e pista
+  casas-das-familias/   construção de casas/prédios e peças dos modelos
+  igreja/               reservado (igreja em casas-e-lugares/lojas)
+  lojas/                lojas, igreja e rua comercial;
+                       árvores fora da pista/esquina (v8.7)
+  prefeitura/           prédio da PREFEITURA, casa e prefeito Josinaldo
+  delegacia/            DELEGACIA, garagem, portão, viaturas e sirenes
+texturas/
+  casas-e-predios/      reservado para texturas de fachada
+  ruas-e-chao/         CHÃO LISO sem textura (v8.6): paleta CHAO +
+                       chaoLiso(); fachadas e materiais (BX/CYL/SPH)
+  ceu-e-natureza/       efeitos de fogo, fumaça e natureza
+  personagens/         reservado para texturas de personagem
+ceu-e-universo/
+  ceu-e-sol/            céu, sol, lua, estrelas e dia/noite
+  lua/                  Lua, foguete e ETs originais Zorg/Luna/Kiko
+  planetas/             voo de nave, TRAPPIST-1, galáxias e minimapa espacial
+  galaxias/             reservado (galáxias em planetas/universo-e-nave)
+  foguete-e-nave/       reservado para ajustes do foguete/nave
+  colonia-alienigena/   colônia, loja, fábrica e ETs elaborados da Lua
+falas-e-cutscenes/
+  conversas/            balões de fala e roteiros de conversa
+  camera-da-conversa/   câmera DE LADO dos dois personagens e voz
+  vozes-gravadas/       manifesto das vozes gravadas (texto exato = chave)
+  boquinha-e-expressao/ boca, expressão do rosto e gestos por fala
+missoes/
+  missoes-da-cidade/    missões normais do bairro
+  meteoro-e-alienigenas/ meteoro, uma onda só e círculo na cratera
+  prefeitura-e-invasao/ acordo recusado e primeira onda de 10 ETs
+  policia-e-defesa/     operação policial: emergência, chegada e combate
+  recompensas-e-dinheiro/ reservado (recompensas nas missões)
+camera-botoes-e-tela/
+  mira/                 mira facil: assistencia, reticulo e acerto (v8.5)
+  camera/               HUD, menu e interface
+  botoes/               controles, entrar no carro, ação e tiro;
+                       correr pelo analógico no fim (joyRun, v8.6)
+  pausa-e-menu/         tela de carregando simples e pausa
+som/
+  som-ambiente/ efeitos/ musica/  reservados; sons atuais no núcleo
+nucleo/
+  carregamento/         motor 3D, modelos GLB, início e loop do jogo
+  save/                 estado salvo e missões (não mudar campos antigos)
+  qualidade-ultra/      Ultra no máximo, SEM sombra nenhuma (v8.4)
+  guia-do-projeto/      este guia
+animais/vacas-e-passaros/ vacas, pássaros e nuvens (sem cachorro/gato)
+
+MODELOS 3D (app/src/main/assets/modelos3d/) — como vieram, sem reduzir
+======================================================================
+  automoveis-e-naves/   nave alienígena do Kma
+  cidade-nova/          prédios da Cidade Nova
+  pessoas/              SIDEKICK, alienígena e estátua
+  universo/planetas/    TRAPPIST-1
+  universo/galaxias/    Grupo Local
+  universo/foguete/     foguete
+  universo/naves-avancadas/  PRONTA para as naves novas da fábrica
+A nebulosa Theia Prime foi REMOVIDA na v8.4 a pedido do Kma
+(demorava para renderizar). Não recolocar sem ele pedir.
+
+VOZES (app/src/main/assets/vozes/)
+==================================
+Cada personagem tem pastinha própria. A fala no código precisa ser
+EXATAMENTE igual à chave do manifesto em
+falas-e-cutscenes/vozes-gravadas/vozes-gravadas.js; mudou uma vírgula,
+cai na voz robótica do celular. Fala nova = gravar MP3, medir a
+duração e registrar no manifesto.
+
+HISTÓRIA CONECTADA (v8.4)
+=========================
+Colônia da Lua (ceu-e-universo/colonia-alienigena) constrói naves na
+fábrica para tentar vir para a Terra -> Comandante Vrax propõe acordo
+na prefeitura -> Prefeito Josinaldo Belmiro recusa -> primeira onda
+de 10 alienígenas (missoes/prefeitura-e-invasao) -> círculo em frente
+à prefeitura -> recompensa uma vez só, salvo sem repetir.
+Na Lua os ETs tratam os irmãos bem e cumprimentam pelo nome.
+Polícia: delegacia no oeste do bairro, Ramos/Carla comandantes,
+8 policiais táticos do modelo oficial, 2 viaturas em emergência
+(meteoro e prefeitura), giroflex/sirene espacial, cutscene pulável,
+combate em cobertura e retorno à delegacia.
+
+REGRAS QUE NÃO PODEM QUEBRAR
+============================
+- Ultra/HD no máximo, cores vivas, SEM sombra nenhuma.
+- Carregando simples: capa, nome, "Carregando... %" e
+  "Criado por KMA Ilimitada"; tudo carrega/renderiza antes de jogar.
+- Conversa com câmera de lado, rosto de quem fala, balão transparente,
+  boquinha/expressão/gesto e voz gravada de cada personagem.
+- Personagem de missão no centro do círculo laranjado.
+- Modelos do Kma como vieram; se crescer, aumentar as partes do ZIP.
+- Mexer só no que foi pedido na rodada.
+- Teste de regressão visual antes de entregar, sempre.

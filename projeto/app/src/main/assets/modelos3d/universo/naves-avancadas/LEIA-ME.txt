@@ -1,0 +1,3 @@
+Pastinha pronta para as naves avancadas que o Kma vai mandar.
+Coloque os GLB aqui e troque as naves de codigo da fabrica em
+js/ceu-e-universo/colonia-alienigena/colonia-da-lua.js.

@@ -1,0 +1,18 @@
+MODELOS 3D DIVIDIDOS EM PASTINHAS (v8.2)
+automoveis-e-naves/ -> nave.glb (nave ORIGINAL do Kma) e futuros carros
+cidade-nova/        -> predios.glb (prédios da cidade onde o alienígena cai)
+pessoas/            -> alienigena.glb,
+                       sidekick-personagens.glb (SIDEKICK Synty:
+                       irmãos e todos os NPCs, homem/mulher,
+                       boca/olho/sobrancelha/nariz/orelha/dedos),
+                       humano.glb (estátua da Cidade Nova)
+universo/planetas/   -> trappist-1.glb (estrela + 7 planetas, orbitando)
+universo/nebulosa/   -> theia-prime.glb (nebulosa de 1,5 milhão de pontos)
+universo/galaxias/   -> grupo-local.glb (Via Láctea, Andrômeda e vizinhas)
+universo/foguete/    -> foguete.glb (foguete do Kma pra Lua)
+A base animada Quaternius saiu na v7.7: os personagens agora são
+as peças SIDEKICK convertidas do pacote que o Kma mandou.
+Todos os modelos restantes como vieram, sem otimização/redução.
+Para trocar um modelo, substitua o .glb mantendo o mesmo nome.
+Se um arquivo faltar, aparece aviso na tela e o jogo usa o visual reserva.
+Tudo carrega e renderiza na tela de carregando, antes de jogar.

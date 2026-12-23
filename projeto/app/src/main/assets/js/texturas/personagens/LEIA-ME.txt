@@ -1,0 +1,3 @@
+Pastinha reservada: texturas/personagens
+Área separada na reorganização da v8.4 para implementar/mexer aqui
+sem quebrar o resto. Veja nucleo/guia-do-projeto/GUIA.txt.
