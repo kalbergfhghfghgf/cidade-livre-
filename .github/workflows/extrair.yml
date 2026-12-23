@@ -1,0 +1,24 @@
+name: Extrair codigo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set -e
+          cat parte{1..6}.zip > /tmp/jogo.zip
+          unzip -q /tmp/jogo.zip -d /tmp/x
+          DIR=$(dirname "$(find /tmp/x -name settings.gradle | head -n 1)")
+          git switch -c codigo
+          mkdir projeto
+          cp -r "$DIR"/. projeto/
+          rm -rf projeto/.gradle projeto/build projeto/app/build
+          find projeto -size +90M -delete
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -f projeto
+          git commit -m "Codigo extraido"
+          git push -f origin codigo
