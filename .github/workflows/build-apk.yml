@@ -8,7 +8,7 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v5
@@ -21,20 +21,28 @@ jobs:
           cache-read-only: false
       - name: Juntar as partes, extrair e compilar
         run: |
-          P1=$(ls parte1*.zip 2>/dev/null | head -n 1)
-          P2=$(ls parte2*.zip 2>/dev/null | head -n 1)
-          P3=$(ls parte3*.zip 2>/dev/null | head -n 1)
-          echo "Partes encontradas: [$P1] [$P2] [$P3]"
-          if [ -n "$P1" ] && [ -n "$P2" ] && [ -n "$P3" ]; then
-            cat "$P1" "$P2" "$P3" > cidade-livre-completo.zip
-            ZIP="cidade-livre-completo.zip"
-          else
-            echo "::error::Faltou alguma parte. Suba parte1.zip, parte2.zip e parte3.zip na raiz."
+          # v8.3: o jogo vem dividido em 6 partes (parte1.zip ate
+          # parte6.zip), cada uma abaixo de 25 MB para subir pelo
+          # celular sem perder qualidade. Aceita tambem nomes com
+          # " (1)"/" (3)" que o celular coloca ao baixar de novo.
+          # Deixe so UMA de cada parte na raiz do repositorio.
+          PARTES=""
+          FALTOU=0
+          for i in 1 2 3 4 5 6; do
+            P=$(ls "parte${i}.zip" "parte${i} ("*").zip" 2>/dev/null | head -n 1)
+            echo "parte${i}: [$P]"
+            if [ -z "$P" ]; then FALTOU=1; else PARTES="$PARTES $P"; fi
+          done
+          if [ "$FALTOU" = "1" ]; then
+            echo "::error::Faltou alguma parte. Suba parte1.zip ate parte6.zip (uma de cada) na raiz do repositorio."
             ls -lh *.zip || true
             exit 1
           fi
-          unzip -q -o "$ZIP" -d projeto
+          echo "Juntando as 6 partes:$PARTES"
+          cat $PARTES > cidade-livre-completo.zip
+          unzip -q -o cidade-livre-completo.zip -d projeto
           DIR=$(dirname "$(find projeto -name settings.gradle | head -n 1)")
+          echo "Pasta do projeto: $DIR"
           test -n "$DIR"
           gradle -p "$DIR" :app:assembleRelease --no-daemon --build-cache
           cp "$DIR/app/build/outputs/apk/release/app-release.apk" cidade-livre.apk
