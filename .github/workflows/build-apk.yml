@@ -21,7 +21,7 @@ jobs:
           cache-read-only: false
       - name: Juntar as partes, extrair e compilar
         run: |
-          # v8.7: o jogo vem dividido em 6 partes (parte1.zip ate
+          # v8.9: o jogo vem dividido em 6 partes (parte1.zip ate
           # parte6.zip), cada uma abaixo de 25 MB para subir pelo
           # celular sem perder qualidade. Aceita tambem nomes com
           # " (1)"/" (3)" que o celular coloca ao baixar de novo.
